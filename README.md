@@ -1,8 +1,12 @@
 # Growth Experiment Lab · 增长实验工作台
 
-[在线体验](https://andyzhang666666.github.io/growth-experiment-lab/) · [English](README.en.md) · [作品索引](https://github.com/AndyZhang666666/AndyZhang666666/blob/main/PROJECTS.md)
+[在线体验](https://andyzhang666666.github.io/growth-experiment-lab/#read) · [English](README.en.md) · [作品索引](https://github.com/AndyZhang666666/AndyZhang666666/blob/main/PROJECTS.md)
 
-结果显著之后，还要核对什么才能决定上线？
+**p = 0.0492，我还需要确认什么？**
+
+这组数据是合成的。先读「暂不全量」的理由，再把留存、退款、投诉与成本护栏设为未通过。即使转化率没变，放量决定也得考虑分流是否异常、停止规则是否事先确定、收益是否超过业务门槛。
+
+在本地运行 `npm test` 和 `npm run verify:readme` 可分别核对统计流程和文档数字。
 
 ![Growth Experiment Lab · 增长实验工作台的实际产品界面](docs/assets/growth-preview.jpg)
 

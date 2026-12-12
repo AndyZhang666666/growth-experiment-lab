@@ -1,8 +1,12 @@
 # Growth Experiment Lab
 
-[中文](README.md) · [Project index](https://github.com/AndyZhang666666/AndyZhang666666/blob/main/PROJECTS.en.md) · [Live demo](https://andyzhang666666.github.io/growth-experiment-lab/)
+[中文](README.md) · [Project index](https://github.com/AndyZhang666666/AndyZhang666666/blob/main/PROJECTS.en.md) · [Live demo](https://andyzhang666666.github.io/growth-experiment-lab/#read)
 
-What must be checked after significance before deciding to roll out?
+**p = 0.0492. What still stands in the way of a rollout?**
+
+The [results view](https://andyzhang666666.github.io/growth-experiment-lab/#read) opens a synthetic experiment in Chinese. Change the retention, refund, complaint and cost guardrail to failed. Conversion is unchanged. Check allocation, the stopping rule and the minimum useful lift before recommending a rollout.
+
+Run `npm test` for the statistical workflow and `npm run verify:readme` for the published figures.
 
 ![Actual Growth Experiment Lab interface](docs/assets/growth-preview.jpg)
 
