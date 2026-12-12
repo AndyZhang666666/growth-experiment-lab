@@ -31,7 +31,7 @@ export default function Home() {
   return (
     <main className="wrap">
       <header className="top">
-        <a className="back" href="https://andyzhang666666.github.io/#projects">
+        <a className="back" href="/works/#project-growth">
           ← Andy 的作品
         </a>
         <h1>Growth Experiment Lab</h1>
