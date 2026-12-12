@@ -175,6 +175,18 @@ export default function Reader() {
 
   return (
     <>
+      {readiness && (
+        <section className="readout" aria-live="polite">
+          <div><span>双样本检验</span><strong>p {r.test.pValue<.0001?"< 0.0001":"= "+r.test.pValue.toFixed(4)}</strong></div>
+          <div><strong>{readiness.title}</strong>
+            <p>{readiness.checks.filter(c=>c.state!=="pass").map((c,i) => {
+              const label=c.label==="实验有效性"?"分流、埋点与停止规则":c.label;
+              return <span key={label}>{label}{c.state==="fail"?"未通过":c.label.startsWith("提升")?" · 未满足":"待核对"}</span>;
+            })}{readiness.checks.every(c=>c.state==="pass")&&(readiness.state==="eligible"?"三项条件均满足。先小流量复测，再考虑扩大。":"条件已核对，主指标仍不支持扩量。")}</p>
+          </div>
+          <button type="button" onClick={()=>document.getElementById("validity-check").focus()}>核对上线条件 ↓</button>
+        </section>
+      )}
       <div className="grid">
         <section className="panel">
           <h2>实验数据</h2>
@@ -294,7 +306,7 @@ export default function Reader() {
           <label className="field">
             <span>分流、埋点与预定停止规则</span>
             <select
-              value={validity}
+              id="validity-check" value={validity}
               onChange={(e) => setValidity(e.target.value)}
             >
               <option value="unknown">尚未核对</option>

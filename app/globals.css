@@ -626,3 +626,11 @@ a {
   margin: 0;
   line-height: 1.7;
 }
+
+.readout{display:flex;align-items:center;gap:14px 28px;padding:16px 0;margin:0 0 24px;border-block:1px solid var(--text);font-variant-numeric:tabular-nums}
+.readout>div:first-child{white-space:nowrap}.readout>div:first-child span{font-size:12px;color:var(--muted);display:block}
+.readout>div:first-child strong{font-size:24px;letter-spacing:-.02em}.readout p{font-size:13px;line-height:1.7;margin:4px 0 0;color:var(--muted)}
+.readout p span+span:before{content:" · ";color:var(--accent)}
+.readout button{margin-left:auto;white-space:nowrap;min-height:44px}
+#validity-check{scroll-margin:22vh}
+@media(max-width:760px){.readout{display:grid;gap:8px}.readout button{margin-left:0;justify-self:start}}
