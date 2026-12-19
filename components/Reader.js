@@ -28,8 +28,8 @@ import {
   downloadJSON,
 } from "@/lib/workflow";
 
-export default function Reader() {
-  const { values, set, reset, status } = useDraft("reader", DEFAULT_READER);
+export default function Reader({exercise}) {
+  const { values, set, reset, status } = useDraft("reader", DEFAULT_READER, exercise?.values);
   const {
     nControl,
     xControl,
@@ -41,7 +41,7 @@ export default function Reader() {
   } = values;
   const [validity, setValidity] = useState("unknown"),
     [guardrails, setGuardrails] = useState("unknown"),
-    [minEffectPct, setMinEffectPct] = useState(0.5),
+    [minEffectPct, setMinEffectPct] = useState(exercise ? 1 : 0.5),
     [exportNotice, setExportNotice] = useState("");
   const update = (k, v) => {
     set(k, v);
@@ -211,7 +211,7 @@ export default function Reader() {
               onClick={() => {
                 downloadJSON(
                   "experiment-readout.json",
-                  readerSnapshot(values, r, gateOptions),
+                  {...readerSnapshot(values,r,gateOptions),...(exercise?{source:"新手激活 · 临时核算，可编辑输入。合成数据。"}:{})},
                 );
                 setExportNotice("已导出结果与待核对条件。");
               }}

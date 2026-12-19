@@ -14,8 +14,8 @@ import { sampleSize, daysNeeded, mdeForDays } from "@/lib/stats";
 import { useDraft } from "@/lib/use-draft";
 import { DEFAULT_DESIGN, downloadJSON } from "@/lib/workflow";
 
-export default function Designer() {
-  const { values, set, reset, status } = useDraft("design", DEFAULT_DESIGN);
+export default function Designer({exercise}) {
+  const { values, set, reset, status } = useDraft("design", DEFAULT_DESIGN, exercise?.values);
   const {
     baselinePct,
     mdeValue,

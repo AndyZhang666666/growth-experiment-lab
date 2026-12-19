@@ -1,11 +1,14 @@
 "use client";
 import { useState, useEffect } from "react";
+import Activation from "@/components/Activation";
+import {DEFAULT_DESIGN,DEFAULT_READER} from "@/lib/workflow";
 import Designer from "@/components/Designer";
 import Peeking from "@/components/Peeking";
 import Reader from "@/components/Reader";
 import Log from "@/components/Log";
 
 const TABS = [
+  { key: "activate", label: "新手激活", sub: "先改哪一步" },
   { key: "design", label: "实验设计器", sub: "跑之前：要多少样本" },
   { key: "peek", label: "偷看惩罚模拟器", sub: "跑中间：能不能提前停" },
   { key: "read", label: "结果解读器", sub: "跑完：值不值得全量" },
@@ -13,19 +16,28 @@ const TABS = [
 ];
 
 export default function Home() {
-  const [tab, setTab] = useState("design");
+  const [tab, setTab] = useState("activate");
+  const [exercise,setExercise]=useState(null);
   useEffect(() => {
     const read = () => {
       const id = location.hash.slice(1);
-      setTab(TABS.some((t) => t.key === id) ? id : "design");
+      setExercise(null);
+      setTab(TABS.some((t) => t.key === id) ? id : "activate");
     };
     read();
     addEventListener("hashchange", read);
     return () => removeEventListener("hashchange", read);
   }, []);
-  const go = (id) => {
+  const go = (id, example=null) => {
+    setExercise(example);
     setTab(id);
-    history.replaceState(null, "", "#" + id);
+    history.replaceState(history.state, "", "#" + id);
+    requestAnimationFrame(()=>{document.querySelector(".tabs")?.scrollIntoView({block:"start"});});
+  };
+  const inspect=(tool,trial)=>{
+    const values=trial ? {...DEFAULT_READER,nControl:trial.perArm,nTreatment:trial.perArm,xControl:trial.control[0],xTreatment:trial.treatment[0],value:0}
+      : {...DEFAULT_DESIGN,baselinePct:20,mdeValue:2,mdeType:"absolute"};
+    go(tool,{trial,values});
   };
 
   return (
@@ -36,13 +48,12 @@ export default function Home() {
         </a>
         <h1>Growth Experiment Lab</h1>
         <p>
-          把实验设计、停止规则和上线判断分开。显著是证据，不是自动全量的指令。
+          先找出用户流失在哪一步，再决定怎样验证改动。
         </p>
         <div className="meta">
-          本地计算，不上传数据 · 示例与模拟均为合成数据 ·
-          设计计划和决策记录可导出
+          本机计算 · 合成数据 · 可导出判断
         </div>
-        <nav className="tabs">
+        <nav className="tabs" aria-label="实验步骤">
           {TABS.map((t) => (
             <button
               key={t.key}
@@ -57,11 +68,19 @@ export default function Home() {
         </nav>
       </header>
 
-      {tab === "design" && <Designer />}
+      <div hidden={tab!=="activate"}><Activation go={go} inspect={inspect}/></div>
+      {exercise && <section className="act-check">
+        <div><b>临时代入 · 新手激活</b>
+        <p>{exercise.trial ? exercise.trial.segment+" / "+exercise.trial.change+"。首导没有预设收入，单次价值暂设为零。请独立核对分流与护栏。" : "基线 20%，期望检测 2 个百分点的变化。每日流量是可修改的假设。"} 修改只在本页有效，个人草稿保留。</p></div>
+        <button type="button" className="act-link" onClick={()=>go("activate")}>返回激活案例</button>
+        <button type="button" className="act-link" onClick={()=>go(tab)}>打开个人草稿</button>
+      </section>}
+      {tab === "design" && <Designer key={exercise?"trial":"personal"} exercise={exercise}/>}
       {tab === "peek" && <Peeking />}
-      {tab === "read" && <Reader />}
+      {tab === "read" && <Reader key={exercise?"trial":"personal"} exercise={exercise}/>}
       {tab === "log" && <Log />}
 
+      {tab==="read" && <a className="act-next" href="/bundle-lab/simulate/?adoption=0.25">转化率上升，利润也会涨吗？去算一笔套餐账 ↗</a>}
       <footer className="foot">
         <p>
           模型假设与上线核对分开说明。
