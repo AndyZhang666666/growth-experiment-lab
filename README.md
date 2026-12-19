@@ -1,5 +1,7 @@
 # Growth Experiment Lab · 增长实验工作台
 
+[首张海报的激活实验](https://andyzhang666666.github.io/growth-experiment-lab/#activate)　两个入口最后导出的人一样多，流失点却不同。选一次改动，再换人群，看复用、投诉和区间如何改变决定。演练用合成数，复算不覆盖个人草稿。
+
 [在线体验](https://andyzhang666666.github.io/growth-experiment-lab/#read) · [English](README.en.md) · [作品索引](https://github.com/AndyZhang666666/AndyZhang666666/blob/main/PROJECTS.md)
 
 **p = 0.0492，我还需要确认什么？**

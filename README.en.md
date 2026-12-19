@@ -1,5 +1,7 @@
 # Growth Experiment Lab
 
+[First export exercise](https://andyzhang666666.github.io/growth-experiment-lab/#activate) · Diagnose two synthetic cohorts with equal conversion and different drop-offs. Try one intervention, recheck reuse and complaints, then export the decision. The calculator preview leaves personal drafts intact.
+
 [中文](README.md) · [Project index](https://github.com/AndyZhang666666/AndyZhang666666/blob/main/PROJECTS.en.md) · [Live demo](https://andyzhang666666.github.io/growth-experiment-lab/#read)
 
 **p = 0.0492. What still stands in the way of a rollout?**
